@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Storage Inspector</title>
+<link rel="stylesheet" href="/styles.css"></head><body>
+<div class="shell">
+
+<aside class="sidebar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="13" y="4" width="22" height="40" rx="5" fill="#2d8cff"/>
+      <rect x="15.5" y="8.5" width="17" height="27" rx="2" fill="#fff"/>
+      <circle cx="24" cy="39.5" r="1.8" fill="#fff"/>
+      <rect x="18" y="20" width="12" height="3" rx="1.5" fill="#2d8cff"/>
+      <rect x="18" y="25" width="8" height="3" rx="1.5" fill="#9cc7ff"/>
+    </svg>
+    <div><div class="bt">Storage Inspector</div><div class="bs">for iPhone · local only</div></div>
+  </div>
+  <nav class="tabs">
+    <button class="on" data-tab="overview" onclick="tab('overview',this)"><span class="ico">▤</span> Overview</button>
+    <button data-tab="apps" onclick="tab('apps',this)"><span class="ico">▦</span> Apps</button>
+    <button data-tab="logs" onclick="tab('logs',this)"><span class="ico">✦</span> Logs</button>
+    <button data-tab="explore" onclick="tab('explore',this)"><span class="ico">◍</span> Explore</button>
+  </nav>
+  <div class="foot">100% on-device · nothing uploaded</div>
+</aside>
+
+<main class="main">
+<div class="maintitle" id="mainTitle">Overview</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="tab on">
+  <div class="card">
+    <button class="btn" id="scan" onclick="scan()">⟳ Scan my connected iPhone</button>
+    <p class="muted" style="text-align:center;margin:12px 0 0">
+      Plug your iPhone into this Mac with a cable, unlock it, and tap <b>Trust</b> if asked.
+      Everything stays on this Mac — nothing is uploaded.
+    </p>
+  </div>
+  <div id="out"></div>
+</div>
+
+<!-- APPS -->
+<div id="apps" class="tab">
+  <div class="card">
+    <h2>App manager — real per-app usage <button class="szbtn" style="float:right;font-weight:400" onclick="reloadTab('apps')" title="Refresh app list">⟳</button></h2>
+    <p class="muted">Uninstalling an app wipes its entire cache and data — the single biggest lever on System Data that works over USB. Apps reinstall from the App Store; your account & cloud data come back, local caches don't.</p>
+    <div id="appsOut"><p class="muted">Loading apps from your device…</p></div>
+  </div>
+</div>
+
+<!-- LOGS -->
+<div id="logs" class="tab">
+  <div class="card">
+    <h2>Crash &amp; diagnostic log cleaner</h2>
+    <p class="muted">Crash and diagnostic logs are part of System Data and <b>can</b> be removed over USB. <b>Preview</b> lists them without touching anything; <b>Clear</b> copies them off (which deletes them from the phone) and instantly discards the copy — nothing kept or uploaded.</p>
+    <button class="btn sec" id="logPrevBtn" onclick="previewLogs()">👁 Preview logs on device</button>
+    <button class="btn" id="logBtn" onclick="clearLogs()" style="margin-top:8px">🗑 Clear all logs from device</button>
+    <div id="logsOut"></div>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div id="explore" class="tab">
+  <div class="card">
+    <h2>Filesystem explorer — browse everything reachable <button class="szbtn" style="float:right;font-weight:400" onclick="loadExplore('')" title="Go to root / refresh">⟳</button></h2>
+    <div class="warn">This is the <b>media partition</b>: your <b>Photos &amp; videos</b> live under <span class="path">PhotoData</span> and <span class="path">DCIM</span>; recordings, books and podcasts are here too. Click any folder to go in, use <b>Σ</b> for a real recursive size. To browse <b>inside an app</b> (its data &amp; cache), use the <b>🔍</b> button on the Apps tab. The only thing nothing can open is the OS's encrypted System-Data caches — that wall is Apple's, enforced in hardware.</div>
+    <div id="exploreOut"><p class="muted">Loading…</p></div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# Virtualenv (created by Install.command)
+.venv/
+venv/
+
+# Built macOS app bundle (generated locally)
+iPhone Storage Inspector.app/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Test / tooling
+.pytest_cache/
+.coverage
